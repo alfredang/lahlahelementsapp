@@ -1,4 +1,4 @@
-name: FractalApp
+name: LahLahElements
 options:
   bundleIdPrefix: com.tertiaryinfotech
   deploymentTarget:
@@ -9,40 +9,72 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "5"
-    DEVELOPMENT_TEAM: "GU9WTSTX9M"   # Tertiary Infotech (paid) — same team as Scanner / RunTrack GPS
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "6"
+    DEVELOPMENT_TEAM: "GU9WTSTX9M"   # Tertiary Infotech (paid)
     CODE_SIGN_STYLE: Automatic
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     SWIFT_STRICT_CONCURRENCY: complete
 
 targets:
-  FractalApp:
+  LahLahElements:
     type: application
     platform: iOS
-    deploymentTarget: "18.0"
     sources:
-      - path: FractalApp
+      - path: LahLahElements
     info:
-      path: FractalApp/Info.plist
+      path: LahLahElements/Info.plist
       properties:
-        CFBundleDisplayName: Fractal Wallpaper
+        CFBundleDisplayName: LahLah Elements
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         ITSAppUsesNonExemptEncryption: false
-        UILaunchScreen: {}
-        UIRequiredDeviceCapabilities: [arm64, metal]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIRequiredDeviceCapabilities: [arm64]
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        NSPhotoLibraryAddUsageDescription: "Allow photo access to save your fractal artwork to Photos."
     settings:
       base:
+        # The App Store identity of the app that was Fractal Wallpaper. Never change it.
         PRODUCT_BUNDLE_IDENTIFIER: com.tertiaryinfotech.fractalapp
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  LahLahElementsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: LahLahElements
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.tertiaryinfotech.fractalapp.tests
+
+  LahLahElementsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: LahLahElements
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.tertiaryinfotech.fractalapp.uitests
+
+schemes:
+  LahLahElements:
+    build:
+      targets:
+        LahLahElements: all
+    test:
+      targets: [LahLahElementsTests, LahLahElementsUITests]

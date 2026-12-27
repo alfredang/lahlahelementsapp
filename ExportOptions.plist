@@ -2,25 +2,24 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Export an App Store build for upload via altool / Transporter. -->
+	<key>destination</key>
+	<string>export</string>
+	<key>manageAppVersionAndBuildNumber</key>
+	<false/>
 	<key>method</key>
-	<string>app-store</string>
-	<key>teamID</key>
-	<string>GU9WTSTX9M</string>
-	<key>signingStyle</key>
-	<string>manual</string>
-	<key>signingCertificate</key>
-	<string>Apple Distribution</string>
+	<string>app-store-connect</string>
 	<key>provisioningProfiles</key>
 	<dict>
 		<key>com.tertiaryinfotech.fractalapp</key>
-		<string>FractalApp AppStore v11</string>
+		<string>LahLah Elements App Store</string>
 	</dict>
-	<key>destination</key>
-	<string>export</string>
+	<key>signingCertificate</key>
+	<string>D80A742FBC9E624C70CD20DB3CBC9713F27EEB3E</string>
+	<key>signingStyle</key>
+	<string>manual</string>
+	<key>teamID</key>
+	<string>GU9WTSTX9M</string>
 	<key>uploadSymbols</key>
 	<true/>
-	<key>manageAppVersionAndBuildNumber</key>
-	<false/>
 </dict>
 </plist>
